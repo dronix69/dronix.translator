@@ -161,7 +161,7 @@ Panel {
 
     if (intent === "copy") {
       copyTranslation()
-      notify(strings.t("notify.title"), translatedText)
+      notify(strings.t("notify.title"), strings.t("notify.copied"))
       intent = "panel"
     }
   }

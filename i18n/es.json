@@ -14,6 +14,7 @@
   "error.network": "El servicio de traducción no respondió. Inténtalo de nuevo.",
   "error.noSelection": "No se encontró texto seleccionado.",
   "notify.title": "Traducción",
+  "notify.copied": "Traducción copiada",
   "lang.auto": "Idioma detectado",
   "lang.es": "Español",
   "lang.en": "Inglés",

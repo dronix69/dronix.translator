@@ -14,6 +14,7 @@
   "error.network": "The translation service did not answer. Try again.",
   "error.noSelection": "No selected text was found.",
   "notify.title": "Translation",
+  "notify.copied": "Translation copied",
   "lang.auto": "Detected language",
   "lang.es": "Spanish",
   "lang.en": "English",
