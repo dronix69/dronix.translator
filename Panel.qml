@@ -103,8 +103,10 @@ Panel {
   }
 
   function copyTranslation() {
-    if (translatedText === "") return
-    Quickshell.execDetached(["wl-copy", "--", translatedText])
+    if (translatedText === "" || copyProc.running) return
+    copyProc.payload = translatedText
+    copyProc.stdinEnabled = true
+    copyProc.running = true
     copied = true
     copyReset.restart()
   }
@@ -214,6 +216,20 @@ Panel {
     id: copyReset
     interval: 1600
     onTriggered: root.copied = false
+  }
+
+  // The translation travels over stdin: wl-copy would otherwise take it as a
+  // command-line argument, readable from ps and /proc while it runs.
+  Process {
+    id: copyProc
+    command: ["wl-copy", "--"]
+    stdinEnabled: true
+    property string payload: ""
+    onStarted: {
+      write(payload)
+      payload = ""
+      stdinEnabled = false
+    }
   }
 
   // The primary selection is what a text selection puts on Wayland, so it

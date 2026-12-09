@@ -75,9 +75,10 @@ fi
 
 # Fallback: MyMemory, a separate provider with its own quota. It accepts
 # "autodetect" as the source, so it works when Google's reply named none.
+# POST keeps the selected text in the body instead of the request URL.
 if [[ -z $translation ]]; then
   mm_source=${source:-autodetect}
-  mm_json=$(printf '%s' "$text" | curl -sS --fail --max-time 10 --max-filesize 500000 -G \
+  mm_json=$(printf '%s' "$text" | curl -sS --fail --max-time 10 --max-filesize 500000 -X POST \
     "https://api.mymemory.translated.net/get" \
     --data-urlencode "q@-" \
     --data-urlencode "langpair=${mm_source}|${target}" 2>/dev/null) || mm_json=""
@@ -97,8 +98,10 @@ fi
 translation=$(printf '%s' "$translation" | head -c 40000)
 
 if [[ -n $translation ]]; then
-  jq -cn --arg t "$translation" --arg s "$source" --arg tg "$target" --arg b "$backend" \
-    '{ok:true, translation:$t, source:$s, target:$tg, backend:$b}'
+  # The translation arrives on stdin so it never appears in jq's argv, which
+  # other local processes could read.
+  printf '%s' "$translation" | jq -Rs --arg s "$source" --arg tg "$target" --arg b "$backend" \
+    '{ok:true, translation:., source:$s, target:$tg, backend:$b}'
 else
   printf '{"ok":false,"error":"network"}\n'
 fi
