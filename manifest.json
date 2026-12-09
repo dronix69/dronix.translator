@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "dronix.translator",
+  "name": "Translator",
+  "version": "1.0.0",
+  "author": "dronix",
+  "license": "MIT",
+  "description": "Translate the selected text into Spanish from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Translator",
+    "description": "Translate the current selection with one click or SUPER+SHIFT+T",
+    "category": "Tools",
+    "aliases": ["traducir", "translate"],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "targetLanguage": "es"
+    },
+    "schema": [
+      {
+        "key": "targetLanguage",
+        "type": "enum",
+        "label": "Target language",
+        "options": ["es", "en", "pt", "fr", "de", "it", "ja", "zh-CN", "ru"],
+        "defaultValue": "es"
+      }
+    ]
+  }
+}
